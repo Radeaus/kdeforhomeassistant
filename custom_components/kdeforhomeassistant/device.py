@@ -481,7 +481,7 @@ class KdeConnectDevice:
                 url = body["albumArtUrl"]
                 if name in self.media_artwork and self.media_artwork[name][0] != url:
                     self.media_artwork.pop(name)
-                if isinstance(url, str) and url.startswith("file://"):
+                if isinstance(url, str) and url.startswith(("file://", "kdeconnect:")):
                     request = (
                         url,
                         str(player.get("title", "")),
